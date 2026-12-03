@@ -1,0 +1,17 @@
+issue,treatment,rationale,rows_affected
+Titles with double whitespace,"Unescape HTML, collapse whitespace, strip",Clean text for NLP features and display,79
+Missing sentiment,Keep as explicit level 'Unknown',"Missing not at random: 100% of Food and 97% of Starpicks articles are unlabelled. Imputing would disturb the data, 'Unknown' preserves it",552
+Same title on different article IDs (6 pairs),Keep both IDs but add `story_key` and de-duplicate stories inside a recommendation list,"Mostly recurring templated stories (weather warnings, 'Crude futures settle higher') or cross-posts (AseanPlus and Lifestyle). They are different items, but a reader should not see the same headline twice",12
+Imbalance sentiment data with only 0.8% positive sentiment,"Use sentiment as a feature, but treat with caution and do not over-interpret","Sport and Lifestyle stories are almost never 'Positive', which suggests the labeller is biased toward Neutral/Negative",65
+NULL article_id in history,Drop,"Cannot be attributed to any content, 8 rows will be dropped that reflects 0.06% of the data",8
+is_viewed validity,Checked only 0 and 1 value present,No treatment needed because all rows have valid data,0
+record_datetime mixed formats,Parse with format='mixed',Microsecond-free stamps identify the system batch,0
+is_viewed = 0 rows are a 13:30 daily batch for 6 users (never viewed),Move to a separate exposures table; exclude from behavioural features,"Possibly a system-generated exposure, not organic behaviour. It would otherwise dominate top reader statistics",5426
+62 Viewed article_id missing from article_list ,"Keep for user activity counts, but will be exclude from content features and model evaluation","The view happened, but there is no metadata to learn from",95
+Same article exposed to the same user in several batches,Keep in exposures table; count distinct pairs for exposure analysis,The system may suggest repeated content but it is ignored by the user),149
+Repeated views ≤ 30 min apart (61% within 5 seconds),Collapse into the first view,"Tracker double-fires and page refreshes, not extra reading; counting them would inflate popularity",1877
+Repeated views > 30 min apart (genuine return visits),"Keep the first view as the interaction event, keep n_return_reads as an interest-strength signal",A return visit signals strong interest but is not a new discovery. Treating it as a new event would leak the answer in evaluation,396
+View timestamp earlier than article publish time,"Keep the rows, clip article age to 0, flag them, and exclude them from evaluation","Most likely the publish field stores a later update or re-publish time. Hour-of-day patterns confirm both fields are local time, so this is not a time-zone shift",20
+"Education: 32 inconsistent labels ('MASTERS' vs ""MASTER'S DEGREE"", 'PHDS', multi-select 'DEGREE/MASTERS', typo 'IGCES')",Map to an ordinal rank; keep the highest level mentioned,"Some users gave multiple education levels, so the highest one is the meaningful level",32
+Cleans the Occupation Group: 132 free-text values incl. HTML entities ('&AMP;'),Unescape HTML; rule-based mapping to 8 groups,Free text is too sparse to use directly,132
+Clean the City columns: 60 values with synonyms (MELAKA/MALACCA) and very sparse levels,Normalise synonyms; map city → state → region,Region-level groups are large enough to analyse; city-level groups mostly hold 1–2 users,60

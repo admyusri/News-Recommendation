@@ -1,0 +1,187 @@
+{
+  "data": {
+    "users": 305,
+    "raw_history_rows": 14475,
+    "unique_view_events": 6768,
+    "exposure_rows": 5426,
+    "articles": 8043
+  },
+  "split": {
+    "train_end": "2026-08-08",
+    "test_start": "2026-08-15",
+    "window_h": 72,
+    "switch_tau": 1
+  },
+  "test_metrics": {
+    "Random": {
+      "HR@5": 0.0199,
+      "HR@10": 0.0323,
+      "NDCG@10": 0.017,
+      "MRR": 0.0224,
+      "Coverage@10": 0.9829,
+      "CatDiversity@10": 4.6284,
+      "PopBias@10": 0.8955
+    },
+    "Most recent": {
+      "HR@5": 0.2209,
+      "HR@10": 0.3955,
+      "NDCG@10": 0.1864,
+      "MRR": 0.1447,
+      "Coverage@10": 0.7893,
+      "CatDiversity@10": 4.3244,
+      "PopBias@10": 0.5409
+    },
+    "Trending (24h)": {
+      "HR@5": 0.0716,
+      "HR@10": 0.1224,
+      "NDCG@10": 0.0612,
+      "MRR": 0.06,
+      "Coverage@10": 0.1482,
+      "CatDiversity@10": 2.8711,
+      "PopBias@10": 7.5696
+    },
+    "Gravity": {
+      "HR@5": 0.2259,
+      "HR@10": 0.3781,
+      "NDCG@10": 0.1933,
+      "MRR": 0.1591,
+      "Coverage@10": 0.7873,
+      "CatDiversity@10": 3.8199,
+      "PopBias@10": 2.2018
+    },
+    "Content-based": {
+      "HR@5": 0.1687,
+      "HR@10": 0.2498,
+      "NDCG@10": 0.1423,
+      "MRR": 0.1275,
+      "Coverage@10": 0.8669,
+      "CatDiversity@10": 1.394,
+      "PopBias@10": 0.9875
+    },
+    "Hybrid LTR": {
+      "HR@5": 0.2567,
+      "HR@10": 0.4244,
+      "NDCG@10": 0.2187,
+      "MRR": 0.1797,
+      "Coverage@10": 0.8125,
+      "CatDiversity@10": 3.3204,
+      "PopBias@10": 0.9097
+    },
+    "Hybrid LTR + demographics": {
+      "HR@5": 0.2716,
+      "HR@10": 0.4224,
+      "NDCG@10": 0.2197,
+      "MRR": 0.1811,
+      "Coverage@10": 0.8085,
+      "CatDiversity@10": 3.2443,
+      "PopBias@10": 0.9529
+    },
+    "Switching hybrid": {
+      "HR@5": 0.2602,
+      "HR@10": 0.4269,
+      "NDCG@10": 0.22,
+      "MRR": 0.1804,
+      "Coverage@10": 0.8206,
+      "CatDiversity@10": 3.3473,
+      "PopBias@10": 0.8976
+    }
+  },
+  "significance": [
+    {
+      "comparison": "Hybrid LTR vs Gravity",
+      "metric": "HR@10",
+      "diff": 0.0463,
+      "CI95_low": 0.0106,
+      "CI95_high": 0.0847,
+      "p(one-sided)": 0.0045
+    },
+    {
+      "comparison": "Hybrid LTR vs Gravity",
+      "metric": "NDCG@10",
+      "diff": 0.0253,
+      "CI95_low": 0.0044,
+      "CI95_high": 0.0489,
+      "p(one-sided)": 0.009
+    },
+    {
+      "comparison": "Hybrid LTR vs Most recent",
+      "metric": "HR@10",
+      "diff": 0.0289,
+      "CI95_low": -0.0053,
+      "CI95_high": 0.0645,
+      "p(one-sided)": 0.048
+    },
+    {
+      "comparison": "Hybrid LTR vs Most recent",
+      "metric": "NDCG@10",
+      "diff": 0.0322,
+      "CI95_low": 0.0108,
+      "CI95_high": 0.0542,
+      "p(one-sided)": 0.0
+    },
+    {
+      "comparison": "Switching hybrid vs Most recent",
+      "metric": "HR@10",
+      "diff": 0.0313,
+      "CI95_low": -0.0014,
+      "CI95_high": 0.0665,
+      "p(one-sided)": 0.032
+    },
+    {
+      "comparison": "Switching hybrid vs Most recent",
+      "metric": "NDCG@10",
+      "diff": 0.0335,
+      "CI95_low": 0.0136,
+      "CI95_high": 0.0541,
+      "p(one-sided)": 0.0
+    },
+    {
+      "comparison": "Switching hybrid vs Hybrid LTR",
+      "metric": "HR@10",
+      "diff": 0.0025,
+      "CI95_low": -0.0011,
+      "CI95_high": 0.0064,
+      "p(one-sided)": 0.12
+    },
+    {
+      "comparison": "Switching hybrid vs Hybrid LTR",
+      "metric": "NDCG@10",
+      "diff": 0.0013,
+      "CI95_low": -0.0011,
+      "CI95_high": 0.0037,
+      "p(one-sided)": 0.1425
+    },
+    {
+      "comparison": "Hybrid LTR vs Content-based",
+      "metric": "HR@10",
+      "diff": 0.1746,
+      "CI95_low": 0.1363,
+      "CI95_high": 0.2122,
+      "p(one-sided)": 0.0
+    },
+    {
+      "comparison": "Hybrid LTR vs Content-based",
+      "metric": "NDCG@10",
+      "diff": 0.0764,
+      "CI95_low": 0.0538,
+      "CI95_high": 0.0975,
+      "p(one-sided)": 0.0
+    },
+    {
+      "comparison": "Hybrid LTR + demographics vs Hybrid LTR",
+      "metric": "HR@10",
+      "diff": -0.002,
+      "CI95_low": -0.0122,
+      "CI95_high": 0.0078,
+      "p(one-sided)": 0.6675
+    },
+    {
+      "comparison": "Hybrid LTR + demographics vs Hybrid LTR",
+      "metric": "NDCG@10",
+      "diff": 0.001,
+      "CI95_low": -0.0037,
+      "CI95_high": 0.0057,
+      "p(one-sided)": 0.342
+    }
+  ]
+}
